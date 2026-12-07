@@ -1,6 +1,5 @@
- 
 class GameStateMachine:
-    """Manage valid state transitions for a Blackjack round."""
+    """Manage valid state transitions for Blackjack."""
 
     TRANSITIONS = {
         "WAITING_FOR_PLAYERS": ["STARTING_GAME"],
@@ -9,7 +8,7 @@ class GameStateMachine:
         "PLAYER_2_TURN": ["DEALER_TURN"],
         "DEALER_TURN": ["ROUND_COMPLETE"],
         "ROUND_COMPLETE": ["GAME_OVER"],
-        "GAME_OVER": []
+        "GAME_OVER": ["STARTING_GAME"]
     }
 
     def __init__(self):
